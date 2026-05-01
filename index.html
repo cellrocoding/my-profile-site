@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>조성근 - IMC 마케터 포트폴리오</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        .sidebar {
+            background-color: #ffffff;
+            border-right: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .sidebar-link {
+            transition: all 0.2s ease;
+            color: rgba(0, 0, 0, 0.6);
+        }
+
+        .sidebar-link:hover,
+        .sidebar-link.active {
+            color: #0f172a;
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            margin-bottom: 16px;
+        }
+
+        .profile-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            overflow: hidden;
+            object-fit: cover;
+            border: 3px solid #f0f4f8;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .skill-tag {
+            display: inline-block;
+            padding: 6px 12px;
+            background-color: #f0f4f8;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #0f172a;
+            transition: all 0.2s ease;
+        }
+
+        .skill-tag:hover {
+            background-color: #3b82f6;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .case-study-card {
+            aspect-ratio: 16/10;
+            background: linear-gradient(135deg, #f0f4f8 0%, #e0e7ff 100%);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 600;
+            color: #0f172a;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .case-study-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .case-study-card.blue {
+            background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+            color: white;
+        }
+
+        .case-study-card.purple {
+            background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+            color: white;
+        }
+
+        .case-study-card.green {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+        }
+
+        .case-study-card.orange {
+            background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+            color: white;
+        }
+
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(0, 0, 0, 0.1), transparent);
+            margin: 20px 0;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 12px;
+            background-color: #e0f2fe;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #0369a1;
+        }
+
+        .link-icon {
+            display: inline-block;
+            width: 4px;
+            height: 4px;
+            background-color: currentColor;
+            border-radius: 50%;
+            margin-left: 4px;
+        }
+
+        @media (max-width: 768px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: fixed;
+                left: -280px;
+                top: 0;
+                height: 100vh;
+                width: 280px;
+                z-index: 50;
+                overflow-y: auto;
+                transition: left 0.3s ease;
+            }
+
+            .sidebar.open {
+                left: 0;
+            }
+
+            .sidebar-overlay {
+                display: none;
+                position: fixed;
+                inset: 0;
+                background-color: rgba(0, 0, 0, 0.5);
+                z-index: 40;
+            }
+
+            .sidebar.open ~ .sidebar-overlay {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <aside class="sidebar hidden md:flex md:w-64 md:flex-col md:fixed md:h-screen md:overflow-y-auto">
+            <div class="p-6">
+                <div class="flex items-center gap-2 mb-8">
+                    <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center font-bold text-sm text-white">
+                        SG
+                    </div>
+                    <span class="text-gray-900 font-semibold text-sm">조성근</span>
+                </div>
+
+                <nav class="space-y-1">
+                    <a href="#profile" class="sidebar-link active block px-4 py-3 rounded-lg text-sm font-medium">
+                        <svg class="w-4 h-4 inline mr-3" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M3 13h2v8H3zm4-8h2v16H7zm4-2h2v18h-2zm4 4h2v14h-2zm4-2h2v16h-2z"/>
+                        </svg>
+                        홈
+                    </a>
+                    <a href="#about" class="sidebar-link block px-4 py-3 rounded-lg text-sm font-medium">
+                        <svg class="w-4 h-4 inline mr-3" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                        </svg>
+                        소개
+                    </a>
+                    <a href="#experience" class="sidebar-link block px-4 py-3 rounded-lg text-sm font-medium">
+                        <svg class="w-4 h-4 inline mr-3" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M20 6h-2.18c.11-.9.3-1.78.59-2.63H20c1.1 0 2 .9 2 2v14c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V5.37h2.59c.29.85.48 1.73.59 2.63H4c-1.1 0-2 .9-2 2v12h20V8c0-1.1-.9-2-2-2zm0-2c1.1 0 2 .9 2 2v2h-2V4z"/>
+                        </svg>
+                        경력
+                    </a>
+                    <a href="#portfolio" class="sidebar-link block px-4 py-3 rounded-lg text-sm font-medium">
+                        <svg class="w-4 h-4 inline mr-3" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+                        </svg>
+                        포트폴리오
+                    </a>
+                    <a href="#contact" class="sidebar-link block px-4 py-3 rounded-lg text-sm font-medium">
+                        <svg class="w-4 h-4 inline mr-3" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                        </svg>
+                        연락처
+                    </a>
+                </nav>
+
+                <div class="border-t border-gray-200 mt-8 pt-8">
+                    <div class="text-gray-600 text-xs">IMC 마케터</div>
+                    <div class="text-gray-600 text-xs mt-2">프로그레스미디어</div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 md:ml-64 overflow-y-auto">
+            <!-- Profile Section -->
+            <section id="profile" class="px-6 py-6">
+                <div class="max-w-5xl">
+                    <div class="profile-card flex items-center gap-6">
+                        <img src="profile.jpg" alt="조성근" class="profile-image w-20 h-20 flex-shrink-0" style="margin: 0;">
+                        <div class="flex-1">
+                            <h1 class="text-2xl font-bold text-gray-900 mb-1">조성근</h1>
+                            <p class="text-blue-600 font-semibold mb-2">IMC 마케터</p>
+                            <p class="text-sm text-gray-600 mb-4">온오프라인 풀퍼널 마케팅 리딩 | 성능 기반 광고 집행 전문가</p>
+
+                            <div class="flex gap-3">
+                                <button class="px-6 py-2 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition text-sm">
+                                    채용하기
+                                </button>
+                                <button class="px-6 py-2 border border-gray-300 text-gray-900 rounded-lg font-medium hover:bg-gray-50 transition text-sm">
+                                    팔로우
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- About Section -->
+                    <div class="grid grid-cols-1 md:grid-cols-[1fr_240px] gap-6">
+                        <section id="about" class="profile-card">
+                            <h2 class="text-xl font-bold text-gray-900 mb-4">소개</h2>
+                            <p class="text-gray-700 leading-relaxed mb-4">
+                                저는 <strong>프로그레스미디어</strong>의 IMC 마케터로, 성능 기반(Performance-Driven) 광고 집행에 전문성을 가지고 있습니다.
+                            </p>
+                            <p class="text-gray-700 leading-relaxed mb-4">
+                                네이버 최초 <strong>2년 연속 파트너사 어워즈 종합 1위</strong>를 달성한 팀에서 온라인과 오프라인을 통합한 마케팅 활동을 주도하고 있습니다.
+                            </p>
+                            <p class="text-gray-700 leading-relaxed">
+                                TVC, 지하철/버스 등 OOH 매체, 그리고 네이버의 모든 채널(검색, 쇼핑, 지도, DA, 라이브)을 통합 관리하며 성과를 창출하는 마케터입니다.
+                            </p>
+                        </section>
+
+                        <!-- Experience Section -->
+                        <section id="experience" class="profile-card">
+                        <h2 class="text-xl font-bold text-gray-900 mb-4">경력</h2>
+
+                        <div class="mb-6">
+                            <div class="flex items-start justify-between mb-2">
+                                <div>
+                                    <h3 class="font-bold text-gray-900">IMC 마케터</h3>
+                                    <p class="text-sm text-gray-600">프로그레스미디어</p>
+                                </div>
+                                <span class="badge">현직</span>
+                            </div>
+                            <p class="text-sm text-gray-600 mb-4">네이버 파트너사 어워즈 2년 연속 종합 1위</p>
+
+                            <div class="mb-4">
+                                <h4 class="text-sm font-semibold text-gray-900 mb-3">담당 채널</h4>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="skill-tag">TVC</span>
+                                    <span class="skill-tag">네이버 검색</span>
+                                    <span class="skill-tag">네이버 쇼핑</span>
+                                    <span class="skill-tag">네이버 지도</span>
+                                    <span class="skill-tag">DA</span>
+                                    <span class="skill-tag">네이버 라이브</span>
+                                    <span class="skill-tag">OOH</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <h4 class="text-sm font-semibold text-gray-900 mb-3">핵심 성과</h4>
+                                <ul class="text-sm text-gray-600 space-y-2">
+                                    <li>• 온오프라인 통합 마케팅 전략 수립 및 실행</li>
+                                    <li>• 성능 기반 광고 캠페인 관리 및 ROI 최적화</li>
+                                    <li>• 다채널 마케팅 성과 분석 및 전략 수립</li>
+                                    <li>• 네이버 파트너사 최고 등급 유지</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="section-divider"></div>
+
+                        <div>
+                            <h3 class="font-bold text-gray-900 mb-4">기술 스택</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="skill-tag">HTML</span>
+                                <span class="skill-tag">CSS</span>
+                                <span class="skill-tag">JavaScript</span>
+                            </div>
+                        </div>
+                    </section>
+
+                        <!-- Portfolio Section -->
+                        <section id="portfolio" class="profile-card">
+                        <div class="flex items-center justify-between mb-4">
+                            <h2 class="text-xl font-bold text-gray-900">포트폴리오</h2>
+                            <a href="#" class="text-sm text-blue-600 font-medium hover:underline">모두 보기</a>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Case 1 -->
+                            <div class="case-study-card blue">
+                                <div class="text-center">
+                                    <div class="text-3xl font-bold mb-2">📊</div>
+                                    <div class="font-semibold">네이버 검색 광고</div>
+                                    <div class="text-sm opacity-80 mt-1">클릭률 35% 증가</div>
+                                </div>
+                            </div>
+
+                            <!-- Case 2 -->
+                            <div class="case-study-card purple">
+                                <div class="text-center">
+                                    <div class="text-3xl font-bold mb-2">🎯</div>
+                                    <div class="font-semibold">OOH × 디지털 통합</div>
+                                    <div class="text-sm opacity-80 mt-1">멀티채널 캠페인</div>
+                                </div>
+                            </div>
+
+                            <!-- Case 3 -->
+                            <div class="case-study-card green">
+                                <div class="text-center">
+                                    <div class="text-3xl font-bold mb-2">🛒</div>
+                                    <div class="font-semibold">네이버 쇼핑 & DA</div>
+                                    <div class="text-sm opacity-80 mt-1">ROI 42% 향상</div>
+                                </div>
+                            </div>
+
+                            <!-- Case 4 -->
+                            <div class="case-study-card orange">
+                                <div class="text-center">
+                                    <div class="text-3xl font-bold mb-2">📍</div>
+                                    <div class="font-semibold">네이버 지도 & 라이브</div>
+                                    <div class="text-sm opacity-80 mt-1">실시간 타게팅</div>
+                                </div>
+                            </div>
+                        </div>
+                        </section>
+
+                        <!-- Right Sidebar Panel -->
+                        <aside class="profile-card h-fit sticky top-6">
+                            <div class="space-y-6">
+                                <!-- Skills -->
+                                <div>
+                                    <h3 class="text-sm font-bold text-gray-900 mb-3 uppercase tracking-wide">스킬</h3>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="skill-tag">TVC</span>
+                                        <span class="skill-tag">네이버 검색</span>
+                                        <span class="skill-tag">네이버 쇼핑</span>
+                                        <span class="skill-tag">네이버 지도</span>
+                                        <span class="skill-tag">DA</span>
+                                        <span class="skill-tag">네이버 라이브</span>
+                                        <span class="skill-tag">OOH</span>
+                                    </div>
+                                </div>
+
+                                <div class="border-t border-gray-200 pt-4">
+                                    <h3 class="text-sm font-bold text-gray-900 mb-3 uppercase tracking-wide">위치</h3>
+                                    <div class="flex items-center gap-2 text-gray-600 text-sm">
+                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm0-13c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5z"/>
+                                        </svg>
+                                        <span>서울, 대한민국</span>
+                                    </div>
+                                </div>
+
+                                <div class="border-t border-gray-200 pt-4">
+                                    <h3 class="text-sm font-bold text-gray-900 mb-2 uppercase tracking-wide">웹사이트</h3>
+                                    <a href="https://my-progress.co.kr" class="text-blue-600 font-medium text-sm hover:underline break-all">
+                                        my-progress.co.kr <span class="link-icon"></span>
+                                    </a>
+                                </div>
+
+                                <div class="border-t border-gray-200 pt-4">
+                                    <h3 class="text-sm font-bold text-gray-900 mb-2 uppercase tracking-wide">이메일</h3>
+                                    <a href="mailto:tjdrms125@my-progress.co.kr" class="text-blue-600 font-medium text-sm hover:underline break-all">
+                                        tjdrms125@my-progress.co.kr
+                                    </a>
+                                </div>
+
+                                <div class="border-t border-gray-200 pt-4">
+                                    <h3 class="text-sm font-bold text-gray-900 mb-2 uppercase tracking-wide">전화</h3>
+                                    <a href="tel:010-2245-7387" class="text-blue-600 font-medium text-sm hover:underline">
+                                        010-2245-7387
+                                    </a>
+                                </div>
+
+                                <div class="border-t border-gray-200 pt-4">
+                                    <h3 class="text-sm font-bold text-gray-900 mb-3 uppercase tracking-wide">소셜</h3>
+                                    <div class="flex gap-2">
+                                        <a href="#" class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-gray-100 text-gray-900 hover:bg-gray-200 transition">
+                                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.475-2.236-1.986-2.236-1.081 0-1.722.722-2.006 1.413-.103.249-.129.597-.129.946v5.446h-3.554s.05-8.836 0-9.754h3.554v1.391c.43-.668 1.204-1.617 2.927-1.617 2.144 0 3.748 1.404 3.748 4.423v5.557zM5.337 9.432c-1.144 0-1.915-.759-1.915-1.71 0-.956.77-1.71 1.954-1.71 1.185 0 1.915.754 1.94 1.71 0 .951-.755 1.71-1.979 1.71zm1.946 11.02H3.39V9.678h3.893v10.774zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/>
+                                            </svg>
+                                        </a>
+                                        <a href="#" class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-gray-100 text-gray-900 hover:bg-gray-200 transition">
+                                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                                <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0m5.894 8.221l-.122 1.694c0 5.458-4.148 9.752-9.752 9.752-1.937 0-3.745-.565-5.269-1.534l1.851.195c1.426 0 2.782-.479 3.915-1.286-1.333-.025-2.46-.904-2.851-2.11.187.037.386.054.592.054.276 0 .544-.04.8-.116-1.393-.283-2.441-1.511-2.441-2.986v-.038c.41.227.879.364 1.382.381-.817-.546-1.354-1.477-1.354-2.531 0-.558.15-1.08.41-1.53 1.501 1.84 3.75 3.054 6.28 3.182-.052-.222-.079-.453-.079-.689 0-1.668 1.353-3.021 3.021-3.021.869 0 1.655.347 2.206.902.688-.135 1.335-.386 1.92-.73-.225.704-.704 1.296-1.325 1.669.612-.062 1.194-.236 1.738-.479-.405.599-.918 1.124-1.507 1.547z"/>
+                                            </svg>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <button class="w-full px-4 py-2 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition text-sm">
+                                    메시지 보내기
+                                </button>
+                            </div>
+                        </aside>
+                    </div>
+
+                    <!-- Contact Section (removed - integrated into right sidebar) -->
+                    <section id="contact" class="hidden">
+                        <h2 class="text-xl font-bold text-gray-900 mb-4">연락처</h2>
+
+                        <div class="space-y-4">
+                            <div>
+                                <h3 class="text-sm font-semibold text-gray-900 mb-2 uppercase tracking-wide">이메일</h3>
+                                <a href="mailto:tjdrms125@my-progress.co.kr" class="text-blue-600 font-medium text-sm hover:underline">
+                                    tjdrms125@my-progress.co.kr
+                                </a>
+                            </div>
+
+                            <div>
+                                <h3 class="text-sm font-semibold text-gray-900 mb-2 uppercase tracking-wide">전화</h3>
+                                <a href="tel:010-2245-7387" class="text-blue-600 font-medium text-sm hover:underline">
+                                    010-2245-7387
+                                </a>
+                            </div>
+
+                            <div>
+                                <h3 class="text-sm font-semibold text-gray-900 mb-2 uppercase tracking-wide">소셜</h3>
+                                <div class="flex gap-3">
+                                    <a href="#" class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-gray-100 text-gray-900 hover:bg-gray-200 transition">
+                                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.475-2.236-1.986-2.236-1.081 0-1.722.722-2.006 1.413-.103.249-.129.597-.129.946v5.446h-3.554s.05-8.836 0-9.754h3.554v1.391c.43-.668 1.204-1.617 2.927-1.617 2.144 0 3.748 1.404 3.748 4.423v5.557zM5.337 9.432c-1.144 0-1.915-.759-1.915-1.71 0-.956.77-1.71 1.954-1.71 1.185 0 1.915.754 1.94 1.71 0 .951-.755 1.71-1.979 1.71zm1.946 11.02H3.39V9.678h3.893v10.774zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/>
+                                        </svg>
+                                    </a>
+                                    <a href="#" class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-gray-100 text-gray-900 hover:bg-gray-200 transition">
+                                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0m5.894 8.221l-.122 1.694c0 5.458-4.148 9.752-9.752 9.752-1.937 0-3.745-.565-5.269-1.534l1.851.195c1.426 0 2.782-.479 3.915-1.286-1.333-.025-2.46-.904-2.851-2.11.187.037.386.054.592.054.276 0 .544-.04.8-.116-1.393-.283-2.441-1.511-2.441-2.986v-.038c.41.227.879.364 1.382.381-.817-.546-1.354-1.477-1.354-2.531 0-.558.15-1.08.41-1.53 1.501 1.84 3.75 3.054 6.28 3.182-.052-.222-.079-.453-.079-.689 0-1.668 1.353-3.021 3.021-3.021.869 0 1.655.347 2.206.902.688-.135 1.335-.386 1.92-.73-.225.704-.704 1.296-1.325 1.669.612-.062 1.194-.236 1.738-.479-.405.599-.918 1.124-1.507 1.547z"/>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section-divider"></div>
+
+                    </section>
+
+                    <div class="h-8"></div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Mobile menu
+        const menuBtn = document.getElementById('menu-btn');
+        const sidebar = document.querySelector('.sidebar');
+        const overlay = document.querySelector('.sidebar-overlay');
+
+        // Scroll animation
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+
+        // Active link highlight
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.sidebar-link');
+
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 200;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
